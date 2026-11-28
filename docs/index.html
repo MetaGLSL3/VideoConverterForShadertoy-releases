@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video converter for Shaders – Turn Shadertoy shaders into MP4 videos</title>
+<meta name="description" content="Video converter for Shaders turns Shadertoy shaders into frame-perfect H.264 MP4 videos with sound, up to 4K, with motion blur and browser-accurate rendering.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#12161b;--panel:#1b2128;--well:#0d1014;--line:#2b343e;--steel:#c4ccd5;--chrome:#eef2f6;--mute:#8d99a6;--blue:#7c96d4;--blue-d:#364c85;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--steel);font:17px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI Semibold","Segoe UI",system-ui,sans-serif;color:var(--chrome);line-height:1.12;letter-spacing:-.02em}
+nav{position:sticky;top:0;z-index:5;background:rgba(18,22,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+nav b{display:flex;align-items:center;gap:10px;color:var(--chrome);font-weight:600;margin-right:auto}
+nav img{width:28px;height:28px}
+nav a:not(.btn){text-decoration:none;color:var(--mute);font-size:15px}
+nav a:not(.btn):hover{color:var(--chrome)}
+.btn{display:inline-block;padding:12px 26px;border-radius:10px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(#5b78bf,var(--blue-d));border:1px solid #2a3b6b;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px rgba(54,76,133,.35)}
+.btn.q{background:linear-gradient(#f4f6f9,#b4bec8);color:#1b2128;border-color:#7e8a96;box-shadow:inset 0 1px 0 #fff}
+.hero{padding:88px 0 56px;background:radial-gradient(900px 420px at 70% 0,rgba(124,150,212,.16),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5vw,60px);margin-bottom:22px}
+.hero p{font-size:19px;color:var(--steel);max-width:30em;margin-bottom:34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:var(--mute);font-size:14px}
+.shot{border-radius:var(--r);overflow:hidden;border:1px solid #5f6a75;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.03)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:84px 0}
+section h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.lead{color:var(--mute);max-width:40em;margin-bottom:44px}
+.band{background:var(--panel);border-block:1px solid var(--line)}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px}
+.points h3{font-size:19px;margin-bottom:8px}
+.points p{font-size:16px;color:var(--mute)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:36px 28px}
+figure figcaption{margin-top:14px;font-size:15px;color:var(--mute)}
+figure figcaption b{color:var(--chrome);font-weight:600}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px 32px}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:22px;margin-bottom:6px}
+.card>p{color:var(--mute);font-size:15px;margin-bottom:14px}
+.card ul{list-style:none;padding:0}
+.card li{position:relative;padding:7px 0 7px 22px;font-size:15.5px;border-top:1px solid rgba(255,255,255,.05)}
+.card li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:linear-gradient(#fff,#7e8a96);box-shadow:0 0 0 1px #5f6a75}
+.card li b{color:var(--chrome);font-weight:600}
+.cols{columns:2;column-gap:40px}
+.cols li{break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:24%;color:var(--chrome);font-weight:600;white-space:nowrap}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two h3{font-size:22px;margin-bottom:14px}
+.two ol,.two ul{padding-left:1.2em}
+.two li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mute);font-size:14px}
+footer p+p{margin-top:8px;max-width:60em}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:1fr}.points{grid-template-columns:1fr}.gallery,.feat{grid-template-columns:1fr}.cols{columns:1}nav a:not(.btn){display:none}.hero{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<b><img src="assets/logo.svg" alt="">Video converter for Shaders</b>
+<a href="#screens">Screenshots</a><a href="#features">Features</a><a href="#export">Export options</a><a href="#install">Installation</a>
+<a class="btn" href="https://github.com/MetaGLSL3/VideoConverterForShadertoy-releases/releases" style="padding:8px 18px">Download</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>Turn Shadertoy shaders into flawless MP4 videos.</h1>
+<p>Load a shader, preview it live, pick your size, frame rate and sound, and export a smooth, share-ready video. Every frame is rendered exactly, so nothing is dropped and nothing is recorded off the screen.</p>
+<div class="cta"><a class="btn" href="https://github.com/MetaGLSL3/VideoConverterForShadertoy-releases/releases">Download for Windows</a><a class="btn q" href="#features">See all features</a></div>
+<small>Windows 10 and 11, 64-bit. Version 1.5.1.</small>
+</div>
+<div class="shot"><img src="assets/screenshots/02-shader-preview.png" alt="Video converter for Shaders previewing a colorful shader" width="916" height="759"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="points">
+<div><h3>Frame-perfect</h3><p>Frames are rendered one by one, so a video looks identical every time, whatever the speed of your computer.</p></div>
+<div><h3>Browser-accurate</h3><p>The ANGLE renderer behaves like the Shadertoy page in your browser, so the video is close to what you see on the website. It becomes the default in version 2.0.0.</p></div>
+<div><h3>Up to 4K and beyond</h3><p>From 480p to 2160p, or any custom size up to 8192 pixels per side, with 200% anti-aliasing for the smoothest edges.</p></div>
+<div><h3>Sound included</h3><p>Add a music file, use the shader's own generated sound, or mix both with a separate volume for each.</p></div>
+<div><h3>Batch ready</h3><p>Export a whole collection of shaders in one run, as videos or image sequences.</p></div>
+<div><h3>Private by design</h3><p>Nothing is uploaded. The only network traffic goes to shadertoy.com to fetch shaders and their media.</p></div>
+</div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+<h2>One window, from shader to video</h2>
+<p class="lead">A brushed-metal interface keeps everything in reach: source, preview, export settings and progress.</p>
+<div class="gallery">
+<figure class="shot-f"><div class="shot"><img src="assets/screenshots/01-start-screen.png" alt="Start screen, ready to load a shader" loading="lazy" width="916" height="759"></div><figcaption><b>Start screen.</b> Load a shader or an audio file, then choose your export options.</figcaption></figure>
+<figure><div class="shot"><img src="assets/screenshots/02-shader-preview.png" alt="A shader running in the live preview" loading="lazy" width="916" height="759"></div><figcaption><b>Live preview.</b> Play, pause, restart and seek, with time, frame number and speed on screen.</figcaption></figure>
+<figure><div class="shot"><img src="assets/screenshots/03-audio-options.png" alt="An audio file loaded with the export options" loading="lazy" width="916" height="759"></div><figcaption><b>Audio and export options.</b> The video length follows the length of your music.</figcaption></figure>
+<figure><div class="shot"><img src="assets/screenshots/04-export-progress.png" alt="An export in progress with progress bar" loading="lazy" width="916" height="759"></div><figcaption><b>Export in progress.</b> Percentage, frame count and time remaining, with a Cancel button.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="features" class="band"><div class="wrap">
+<h2>Every feature</h2>
+<p class="lead">Everything the application does, in the order you will use it.</p>
+<div class="feat">
+
+<div class="card"><h3>Load shaders your way</h3><p>Five ways in, plus drag and drop.</p><ul>
+<li><b>Load shader:</b> open a Shadertoy export file. A file with several shaders asks which one to load.</li>
+<li><b>Load from Shadertoy:</b> enter a six-character shader ID or a shadertoy.com address.</li>
+<li><b>Paste shader code</b> from your clipboard.</li>
+<li><b>Shader files</b> (.glsl, .frag), with local pictures for the image inputs they use.</li>
+<li><b>Drag and drop</b> a .json, .glsl or .frag file onto the window.</li>
+<li><b>Older exports</b> from earlier Shadertoy versions open without extra steps.</li>
+<li><b>Shader details:</b> title, author and the passes used.</li>
+<li><b>Secure key storage:</b> your Shadertoy key is encrypted for your Windows account and never shown again. Direct import needs the shader to be published with the Public + API option; file import always works.</li>
+</ul></div>
+
+<div class="card"><h3>Faithful Shadertoy rendering</h3><p>Built to match the website.</p><ul>
+<li><b>Image, Common and Buffer A to D</b> passes, including shaders that read their own previous frame.</li>
+<li><b>Cubemap pass:</b> six 1024 × 1024 faces readable by every pass.</li>
+<li><b>Sound pass:</b> shaders that create their own music, up to 180 seconds.</li>
+<li><b>All usual inputs:</b> pictures, cubemaps, 3D volumes, keyboard, buffers, videos and music, with filtering, wrapping, flip and sRGB handling.</li>
+<li><b>Full-precision buffers</b> (32-bit), with a warning if your graphics card falls back to 16 bits.</li>
+<li><b>Sharp textures:</b> up to 16× anisotropic filtering when supported.</li>
+<li><b>Clear error reports:</b> every failing pass is listed with its line number.</li>
+<li><b>Early warnings</b> for very heavy shaders or ones that would probably not run on shadertoy.com.</li>
+</ul></div>
+
+<div class="card"><h3>Live preview</h3><p>Test before you commit to an export.</p><ul>
+<li><b>Play, pause and restart</b> at any moment.</li>
+<li><b>Timeline slider:</b> jump anywhere; earlier frames are replayed so multi-pass shaders stay correct.</li>
+<li><b>Live readout:</b> shader time, frame number, measured speed and renderer in use.</li>
+<li><b>Mouse and keyboard</b> work as on the website.</li>
+<li><b>Freeze iDate at start:</b> lock the date and time to the moment the export begins.</li>
+</ul></div>
+
+<div class="card"><h3>Audio</h3><p>Music, sound shaders, or both.</p><ul>
+<li><b>Music files:</b> MP3, WAV, FLAC, M4A, AAC, Ogg Vorbis and Opus.</li>
+<li><b>Sound from video files:</b> MOV, MP4, Matroska and WebM.</li>
+<li><b>Three modes:</b> Sound shader, Loaded audio, or Mix with an independent volume for each source.</li>
+<li><b>Loop file:</b> repeat your music or let it fall silent at the end.</li>
+<li><b>Time range aware:</b> the audio starts at the matching moment of the source.</li>
+<li><b>Surround files</b> are mixed down to stereo automatically.</li>
+<li><b>Remove</b> the loaded audio in one click.</li>
+</ul></div>
+
+<div class="card wide"><h3>Video export</h3><p>Reliable from the first frame to the last.</p><ul class="cols">
+<li><b>Frame-perfect sound sync:</b> the audio is trimmed or padded to the exact video length, so picture and sound never drift.</li>
+<li><b>Safe saving:</b> the video is built beside its destination and only published when complete.</li>
+<li><b>Existing file?</b> Choose Replace, Keep both or Cancel.</li>
+<li><b>Cancel at any time:</b> the unfinished file is discarded.</li>
+<li><b>Smart file names</b> from the shader's title, cleaned for Windows.</li>
+<li><b>Detailed result:</b> renderer used and whether media started at zero or followed the shader time.</li>
+<li><b>Open video</b> in your default player, or <b>Open folder</b> in File Explorer.</li>
+<li><b>Fast:</b> each frame is encoded while the next is rendered, about 65 frames per second at 1080p in our tests.</li>
+<li><b>Less exposed to graphics timeouts:</b> large frames are rendered in tiles, so heavy shaders are less likely to hit the Windows graphics timeout.</li>
+<li><b>Clear diagnostics:</b> if something fails you are told at which frame and why, including when the graphics card runs out of memory.</li>
+</ul></div>
+
+<div class="card"><h3>PNG export</h3><p>For stills and frame-by-frame work.</p><ul>
+<li><b>Single image:</b> save the frame shown in the preview.</li>
+<li><b>Image sequence:</b> every frame of the chosen duration or time range, saved in a new folder.</li>
+<li><b>Clean cancellation:</b> a cancelled sequence removes the images it had written.</li>
+</ul></div>
+
+<div class="card"><h3>Export queue</h3><p>Many shaders, one click.</p><ul>
+<li><b>Whole files at once:</b> export every shader of a file as MP4 videos or PNG sequences, one after the other.</li>
+<li><b>Same settings</b> as the main window for the entire queue.</li>
+<li><b>Never overwrites:</b> a second Name.mp4 becomes Name (2).mp4.</li>
+<li><b>Your choice on failure:</b> skip and continue, or stop. Two graphics failures in a row always stop the queue.</li>
+<li><b>Full report:</b> Done, Failed, Cancelled or Skipped for each shader, with cause, frame reached, renderer and file. Save it as a text file.</li>
+</ul></div>
+
+<div class="card"><h3>Media inputs</h3><p>Videos, music and live inputs.</p><ul>
+<li><b>Video and music inputs</b> stay synchronized with the shader's time and loop like on shadertoy.com.</li>
+<li><b>Webcam, microphone and SoundCloud:</b> choose a local video or audio file for each. Until then the preview shows a neutral picture or silence, and the export button tells you what is missing.</li>
+<li><b>Loaded audio as music</b> for a shader's music input.</li>
+<li><b>Shader music as soundtrack</b> of the video.</li>
+<li><b>Start media at 0</b> or follow the shader time at your chosen start.</li>
+</ul></div>
+
+<div class="card"><h3>Input recording</h3><p>Interactive shaders, exported repeatably.</p><ul>
+<li><b>Record</b> your mouse and keyboard actions in the preview, then save them.</li>
+<li><b>Identical replay:</b> every export replays them frame by frame.</li>
+<li><b>Choose a saved recording</b> in Settings to use in all exports.</li>
+</ul></div>
+
+<div class="card"><h3>Renderers</h3><p>Pick the engine that suits you.</p><ul>
+<li><b>ANGLE (Browser-accurate):</b> renders like the Shadertoy page. It becomes the default in version 2.0.0; until then choose it in Settings.</li>
+<li><b>Native OpenGL:</b> fast and light.</li>
+<li><b>Automatic fallback:</b> if the chosen renderer cannot start, the next best takes over and a notice says which and why.</li>
+<li><b>Same engine</b> for preview and export, and your choice is never changed behind your back.</li>
+</ul></div>
+
+<div class="card wide"><h3>Settings</h3><p>Everything is in one place.</p><ul class="cols">
+<li><b>Shadertoy key:</b> save, replace or remove it.</li>
+<li><b>Renderer:</b> Native OpenGL or ANGLE (Browser-accurate).</li>
+<li><b>Video quality, H.264 profile and motion blur.</b></li>
+<li><b>Media cache:</b> downloaded textures, videos and music are stored once and verified. See its size, clear it, or export it as an offline pack.</li>
+<li><b>Offline media folder:</b> used before any download, so you can export with no network.</li>
+<li><b>Download size limit:</b> 1 to 1024 MB per file.</li>
+<li><b>Input recording:</b> choose the one replayed by exports.</li>
+</ul></div>
+
+<div class="card wide"><h3>A brushed-metal interface</h3><p>One distinctive look, whatever your Windows theme.</p><ul class="cols">
+<li><b>Steel and gunmetal</b> textures, chrome and anodized accents, engraved icons, rivets and soft relief.</li>
+<li><b>Pointer-following highlight</b> on the window and buttons.</li>
+<li><b>Reduce effects:</b> one checkbox turns off rivets and highlights.</li>
+<li><b>High contrast support</b> with your Windows system colors.</li>
+<li><b>Respects your animation setting:</b> transitions are instant when Windows animations are off.</li>
+<li><b>Stable layout:</b> a fixed-size window that never overflows, even with larger Windows text.</li>
+<li><b>About:</b> version, copyright and license notices.</li>
+</ul></div>
+
+</div>
+</div></section>
+
+<section id="export"><div class="wrap">
+<h2>Export options</h2>
+<p class="lead">Every setting you can choose for a video.</p>
+<div class="tw"><table>
+<tr><th>Duration</th><td>30, 60, 90, 120, 180 or 300 seconds; custom from 0.1 second to 24 hours; or the length of your audio.</td></tr>
+<tr><th>Time range</th><td>Export only the part between a start time and an end time.</td></tr>
+<tr><th>Resolution</th><td>480p, 720p, 1080p, 1440p, 2160p, or custom even dimensions from 2 to 8192 pixels per side.</td></tr>
+<tr><th>Aspect ratio</th><td>16:9, 9:16, 1:1, 4:3 or 21:9.</td></tr>
+<tr><th>Frame rate</th><td>24, 25, 30, 50, 60 or 120 fps, or any custom value from 1 to 120.</td></tr>
+<tr><th>Shader resolution</th><td>25%, 50%, 75% or 100%, or 200% anti-aliasing for exceptionally smooth edges.</td></tr>
+<tr><th>Motion blur</th><td>4, 8 or 16 blended sub-frames per frame, for cinematic movement.</td></tr>
+<tr><th>Video quality</th><td>Low, Standard, High, or a custom bit rate in megabits per second.</td></tr>
+<tr><th>H.264 profile</th><td>Automatic, Baseline, Main or High.</td></tr>
+<tr><th>Output</th><td>H.264 MP4 with stereo AAC audio, PNG image, PNG sequence, or a queue of several shaders.</td></tr>
+</table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Compatibility</h2>
+<p class="lead">How Shadertoy features are handled.</p>
+<div class="tw"><table>
+<tr><th>Image, Common, Buffer A to D</th><td>Supported</td></tr>
+<tr><th>Cubemap pass</th><td>Supported</td></tr>
+<tr><th>Sound pass</th><td>Supported, up to 180 seconds</td></tr>
+<tr><th>Pictures, cubemaps, volumes, keyboard, buffers</th><td>Supported</td></tr>
+<tr><th>Video and music inputs</th><td>Supported</td></tr>
+<tr><th>Webcam, microphone, SoundCloud</th><td>Replaced by a local video or audio file of your choice</td></tr>
+<tr><th>Mouse and keyboard</th><td>Live in the preview; recorded and replayed in exports</td></tr>
+<tr><th>VR shaders</th><td>Rendered as a standard image</td></tr>
+</table></div>
+</div></section>
+
+<section id="install"><div class="wrap two">
+<div>
+<h2>Install in a minute</h2>
+<p class="lead" style="margin-bottom:24px">Run the installer, then start from the Start menu.</p>
+<ol>
+<li>Download <b>Vcfs.exe</b>, run it and follow the installer.</li>
+<li>Choose whether to add a desktop shortcut.</li>
+<li>Start <b>Video converter for Shaders</b>.</li>
+<li>Select <b>Load shader</b> or <b>Load from Shadertoy</b>, then <b>Export video as MP4</b>.</li>
+</ol>
+<p style="margin-top:26px"><a class="btn" href="https://github.com/MetaGLSL3/VideoConverterForShadertoy-releases/releases">Download the latest version</a></p>
+<p style="margin-top:18px;color:var(--mute);font-size:15px">To uninstall, use Apps and features in Windows or the uninstall shortcut in the Start menu. You choose whether to keep your settings and media cache; your offline media folder is never removed.</p>
+</div>
+<div>
+<h3>System requirements</h3>
+<ul>
+<li>Windows 10 (version 1809) or newer, or Windows 11, 64-bit.</li>
+<li>A graphics card with OpenGL 3.3 or Direct3D 11. A slower software mode is the last resort.</li>
+<li>Windows Media Foundation, included with Windows. On Windows N editions, install the Media Feature Pack.</li>
+</ul>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p>Video converter for Shaders. Copyright © 2026 MetaGLSL.</p>
+<p>Video encoding and audio decoding use FFmpeg libraries under the GNU Lesser General Public License 2.1 or later. Browser-accurate rendering uses ANGLE under the BSD 3-Clause License. Full texts are installed in the licenses folder next to the application. FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.</p>
+</div></footer>
+
+</body>
+</html>
