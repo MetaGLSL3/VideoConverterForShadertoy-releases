@@ -133,7 +133,7 @@ footer p+p{margin-top:8px;max-width:64em}
 </nav>
 <div class="push">
 <a class="btn block" href="https://github.com/MetaGLSL3/VideoConverterForShadertoy-releases/releases">Download</a>
-<div class="ver">Version 1.10.0 · Windows x64</div>
+<div class="ver">Version 2.0.0 · Windows x64</div>
 </div>
 </aside>
 
@@ -159,7 +159,7 @@ footer p+p{margin-top:8px;max-width:64em}
 <section aria-label="Highlights">
 <div class="plate bank"><div class="bankgrid">
 <div class="sw"><h3>Frame-perfect</h3><p>Frames are rendered one by one, so a video looks identical every time, whatever the speed of your computer.</p></div>
-<div class="sw"><h3>Browser-accurate</h3><p>The ANGLE renderer behaves like the Shadertoy page in your browser, so the video is close to what you see on the website. It becomes the default in version 2.0.0.</p></div>
+<div class="sw"><h3>Browser-accurate</h3><p>The ANGLE renderer behaves like the Shadertoy page in your browser, so the video is close to what you see on the website. It is the default since version 2.0.0.</p></div>
 <div class="sw"><h3>Up to 4K and beyond</h3><p>From 480p to 2160p, or any custom size up to 8192 pixels per side, with 200% anti-aliasing for the smoothest edges.</p></div>
 <div class="sw"><h3>Sound included</h3><p>Add a music file, use the shader's own generated sound, or mix both with a separate volume for each.</p></div>
 <div class="sw"><h3>Batch ready</h3><p>Export a whole collection of shaders in one run, as videos or image sequences.</p></div>
@@ -189,7 +189,7 @@ footer p+p{margin-top:8px;max-width:64em}
 <li><b>Load from Shadertoy:</b> enter a six-character shader ID or a shadertoy.com address.</li>
 <li><b>Paste shader code</b> from your clipboard.</li>
 <li><b>Shader files</b> (.glsl, .frag, .hlsl, .fx, .wgsl, .txt), with local pictures for the image inputs they use.</li>
-<li><b>HLSL and WGSL:</b> pixel shaders written in HLSL or in WGSL are translated to GLSL and rendered like any other shader. Write float4 mainImage(float2 fragCoord), void mainImage(out float4 fragColor, in float2 fragCoord) or a pixel shader ending with SV_Target in HLSL, or the same three forms in WGSL. The Shadertoy values such as iTime, iResolution and iChannel0 are provided under the same names.</li>
+<li><b>HLSL and WGSL:</b> pixel shaders written in HLSL or in WGSL are translated to GLSL and rendered like any other shader. Write float4 mainImage(float2 fragCoord), void mainImage(out float4 fragColor, in float2 fragCoord) or a pixel shader ending with SV_Target in HLSL, or the same three forms in WGSL. The Shadertoy values such as iTime, iResolution and iChannel0 are provided under the same names. Shadertoy JSON files in these languages work with their Buffer, Cubemap, Sound and Common passes.</li>
 <li><b>Native GLSL:</b> shaders with their own main(), from GLSL Sandbox, The Book of Shaders or WebGL tutorials, run as they are. Their time, resolution, mouse and texture uniforms are recognized by name, and the language is found from the code itself.</li>
 <li><b>Drag and drop</b> a .json, .glsl or .frag file onto the window.</li>
 <li><b>Older exports</b> from earlier Shadertoy versions open without extra steps.</li>
@@ -270,7 +270,7 @@ footer p+p{margin-top:8px;max-width:64em}
 </ul></details>
 
 <details><summary><b>J</b><h3>Renderers</h3><em>Pick the engine that suits you.</em></summary><ul>
-<li><b>ANGLE (Browser-accurate):</b> renders like the Shadertoy page. It becomes the default in version 2.0.0; until then choose it in Settings.</li>
+<li><b>ANGLE (Browser-accurate):</b> renders like the Shadertoy page. It is the default renderer since version 2.0.0; a renderer chosen in Settings is always kept.</li>
 <li><b>Native OpenGL:</b> fast and light.</li>
 <li><b>Automatic fallback:</b> if the chosen renderer cannot start, the next best takes over and a notice says which and why.</li>
 <li><b>Same engine</b> for preview and export, and your choice is never changed behind your back.</li>

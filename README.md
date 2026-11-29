@@ -10,7 +10,7 @@ Load a shader. Press play. Export in up to 8K-class dimensions with sound, motio
 
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-1f2937?style=for-the-badge&logo=windows&logoColor=white)
 ![H.264 MP4](https://img.shields.io/badge/Output-H.264%20MP4%20%2B%20AAC-364c85?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.10.0-7e8a96?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.0.0-7e8a96?style=for-the-badge)
 
 <br>
 
@@ -30,7 +30,7 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 | | |
 |---|---|
 | **Frame-perfect** | Exports are rendered frame by frame, so the video is identical every time, whatever the speed of your computer. |
-| **Browser-accurate** | The ANGLE renderer behaves like the Shadertoy page in your browser, so the video is close to what you see on the website. It becomes the default in version 2.0.0. |
+| **Browser-accurate** | The ANGLE renderer behaves like the Shadertoy page in your browser, so the video is close to what you see on the website. It is the default since version 2.0.0. |
 | **Up to 2160p and beyond** | From 480p to 4K, or any custom size up to 8192 pixels per side. |
 | **Sound included** | Add a music file, use the shader's own generated sound, or mix both with independent volume. |
 | **Batch ready** | Export a whole collection of shaders in a single run. |
@@ -159,7 +159,7 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 
 ### Renderers
 
-- **ANGLE (Browser-accurate)** — renders like the Shadertoy page in a browser. It becomes the default in version 2.0.0; until then choose it in Settings.
+- **ANGLE (Browser-accurate)** — renders like the Shadertoy page in a browser. It is the default renderer since version 2.0.0; a renderer chosen in Settings is always kept.
 - **Native OpenGL** — fast and light.
 - **Automatic fallback** — if the chosen renderer cannot start, the next best one takes over and a notice tells you which one is in use and why. Preview and export always use the same renderer.
 - **Your choice is always kept** — a renderer picked in Settings is never changed behind your back.
