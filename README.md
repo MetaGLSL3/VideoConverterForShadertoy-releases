@@ -10,7 +10,7 @@ Load a shader. Press play. Export in up to 8K-class dimensions with sound, motio
 
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-1f2937?style=for-the-badge&logo=windows&logoColor=white)
 ![H.264 MP4](https://img.shields.io/badge/Output-H.264%20MP4%20%2B%20AAC-364c85?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-2.2.0-7e8a96?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.3.0-7e8a96?style=for-the-badge)
 
 <br>
 
@@ -59,6 +59,29 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 <td align="center" width="50%">
 <img src="assets/screenshots/04-export-progress.png" alt="An export in progress"><br>
 <sub><b>Export in progress</b> — live progress, frame count and time remaining.</sub>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="assets/screenshots/05-enlarged-preview.png" alt="The enlarged preview window"><br>
+<sub><b>Enlarged preview</b> — a separate 800 × 450 window for a sharper picture.</sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/screenshots/06-hlsl-shader.png" alt="An HLSL shader loaded and recognized"><br>
+<sub><b>HLSL</b> — recognized from the code and shown in the shader summary.</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<img src="assets/screenshots/07-wgsl-shader.png" alt="A WGSL shader loaded and recognized"><br>
+<sub><b>WGSL</b> — translated and rendered like any other shader.</sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/screenshots/08-uniforms-dialog.png" alt="The Uniforms dialog of a native GLSL shader"><br>
+<sub><b>Uniforms</b> — set the values a native shader declares.</sub>
 </td>
 </tr>
 </table>
