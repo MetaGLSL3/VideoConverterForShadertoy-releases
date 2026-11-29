@@ -133,7 +133,7 @@ footer p+p{margin-top:8px;max-width:64em}
 </nav>
 <div class="push">
 <a class="btn block" href="https://github.com/MetaGLSL3/VideoConverterForShadertoy-releases/releases">Download</a>
-<div class="ver">Version 1.5.1 · Windows x64</div>
+<div class="ver">Version 1.10.0 · Windows x64</div>
 </div>
 </aside>
 
@@ -188,7 +188,9 @@ footer p+p{margin-top:8px;max-width:64em}
 <li><b>Load shader:</b> open a Shadertoy export file. A file with several shaders asks which one to load.</li>
 <li><b>Load from Shadertoy:</b> enter a six-character shader ID or a shadertoy.com address.</li>
 <li><b>Paste shader code</b> from your clipboard.</li>
-<li><b>Shader files</b> (.glsl, .frag), with local pictures for the image inputs they use.</li>
+<li><b>Shader files</b> (.glsl, .frag, .hlsl, .fx, .wgsl, .txt), with local pictures for the image inputs they use.</li>
+<li><b>HLSL and WGSL:</b> pixel shaders written in HLSL or in WGSL are translated to GLSL and rendered like any other shader. Write float4 mainImage(float2 fragCoord), void mainImage(out float4 fragColor, in float2 fragCoord) or a pixel shader ending with SV_Target in HLSL, or the same three forms in WGSL. The Shadertoy values such as iTime, iResolution and iChannel0 are provided under the same names.</li>
+<li><b>Native GLSL:</b> shaders with their own main(), from GLSL Sandbox, The Book of Shaders or WebGL tutorials, run as they are. Their time, resolution, mouse and texture uniforms are recognized by name, and the language is found from the code itself.</li>
 <li><b>Drag and drop</b> a .json, .glsl or .frag file onto the window.</li>
 <li><b>Older exports</b> from earlier Shadertoy versions open without extra steps.</li>
 <li><b>Shader details:</b> title, author and the passes used.</li>
@@ -207,7 +209,9 @@ footer p+p{margin-top:8px;max-width:64em}
 </ul></details>
 
 <details><summary><b>C</b><h3>Live preview</h3><em>Test before you commit to an export.</em></summary><ul>
-<li><b>Play, pause and restart</b> at any moment.</li>
+<li><b>Hi-fi transport bar:</b> Back five seconds (repeats while held), Stop to the start, and Play or Pause, beside a stereo level meter with 24 segments, a peak marker and a clip lamp. The meter follows the sound you hear.</li>
+<li><b>Audible preview:</b> the preview plays your loaded audio file, the shader's own Sound pass, or a mix of both, on the default audio output, and the picture follows the audio clock so sound and image stay together. It follows your headphones when you plug them in.</li>
+<li><b>Enlarged preview:</b> open a separate 800 × 450 window for a sharper picture. The mouse works there too, play and restart appear when you move the pointer, and Esc closes it. Its position is remembered.</li>
 <li><b>Timeline slider:</b> jump anywhere; earlier frames are replayed so multi-pass shaders stay correct.</li>
 <li><b>Live readout:</b> shader time, frame number, measured speed and renderer in use.</li>
 <li><b>Mouse and keyboard</b> work as on the website.</li>
