@@ -10,7 +10,7 @@ Load a shader. Press play. Export in up to 8K-class dimensions with sound, motio
 
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-1f2937?style=for-the-badge&logo=windows&logoColor=white)
 ![H.264 MP4](https://img.shields.io/badge/Output-H.264%20MP4%20%2B%20AAC-364c85?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-2.1.0-7e8a96?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.1.1-7e8a96?style=for-the-badge)
 
 <br>
 
