@@ -10,7 +10,7 @@ Load a shader. Press play. Export in up to 8K-class dimensions with sound, motio
 
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-1f2937?style=for-the-badge&logo=windows&logoColor=white)
 ![H.264 MP4](https://img.shields.io/badge/Output-H.264%20MP4%20%2B%20AAC-364c85?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-2.4.0-7e8a96?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.5.0-7e8a96?style=for-the-badge)
 
 <br>
 
@@ -84,6 +84,16 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 <sub><b>Uniforms</b> — set the values a native shader declares.</sub>
 </td>
 </tr>
+<tr>
+<td align="center" width="50%">
+<img src="assets/screenshots/09-uniforms-applied.png" alt="A native shader drawn with the values set in the Uniforms dialog"><br>
+<sub><b>Applied</b> — the preview and every export use the values you set.</sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/screenshots/10-settings-tab.png" alt="The Settings tab of the right panel"><br>
+<sub><b>Tabs</b> — settings, inputs, queue and more, inside the window.</sub>
+</td>
+</tr>
 </table>
 
 ---
@@ -97,6 +107,7 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 - **Paste shader code** — paste the code of a shader straight from your clipboard.
 - **Shader files** — open `.glsl` and `.frag` files, and choose local pictures for the image inputs the shader refers to.
 - **Drag and drop** — drop a `.json`, `.glsl` or `.frag` file onto the window.
+- **Tabs** — the right panel has tabs for the export options, a PNG export, the export queue, the inputs, the settings and the About page, so everything stays in one window.
 - **Older exports welcome** — files from earlier Shadertoy versions open without any extra step.
 - **Shader details** — see the shader's title, author and the passes it uses.
 - **Secure key storage** — your Shadertoy key is stored encrypted for your Windows account, never shown again and never included in messages. Direct import requires the shader to be published with the *Public + API* option; file import is always available.
