@@ -10,7 +10,7 @@ Load a shader. Press play. Export in up to 8K-class dimensions with sound, motio
 
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-1f2937?style=for-the-badge&logo=windows&logoColor=white)
 ![H.264 MP4](https://img.shields.io/badge/Output-H.264%20MP4%20%2B%20AAC-364c85?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-2.5.0-7e8a96?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.6.0-7e8a96?style=for-the-badge)
 
 <br>
 
@@ -94,6 +94,12 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 <sub><b>Tabs</b> — settings, inputs, queue and more, inside the window.</sub>
 </td>
 </tr>
+<tr>
+<td align="center" colspan="2">
+<img src="assets/screenshots/11-screenshot-tab.png" width="450" alt="The Screenshot tab with its formats and destinations"><br>
+<sub><b>Screenshot</b> — PNG, JPEG, BMP or TIFF, at the moment you choose, saved or copied to the clipboard.</sub>
+</td>
+</tr>
 </table>
 
 ---
@@ -107,7 +113,7 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 - **Paste shader code** — paste the code of a shader straight from your clipboard.
 - **Shader files** — open `.glsl` and `.frag` files, and choose local pictures for the image inputs the shader refers to.
 - **Drag and drop** — drop a `.json`, `.glsl` or `.frag` file onto the window.
-- **Tabs** — the right panel has tabs for the export options, a PNG export, the export queue, the inputs, the settings and the About page, so everything stays in one window.
+- **Tabs** — the right panel has tabs for the export options, a screenshot page, the export queue, the inputs, the settings and the About page, so everything stays in one window.
 - **Older exports welcome** — files from earlier Shadertoy versions open without any extra step.
 - **Shader details** — see the shader's title, author and the passes it uses.
 - **Secure key storage** — your Shadertoy key is stored encrypted for your Windows account, never shown again and never included in messages. Direct import requires the shader to be published with the *Public + API* option; file import is always available.
@@ -167,10 +173,12 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 - **Multichannel input** — surround files are automatically mixed down to stereo.
 - **One-click removal** — remove the loaded audio at any time.
 
-### PNG export
+### Screenshot
 
-- **Single image** — save the frame shown in the preview.
-- **Image sequence** — save every frame of the chosen duration or time range into a new folder.
+- **Single image** — save the frame shown in the preview, or the frame at a time that you choose.
+- **Formats** — PNG (lossless), JPEG with a quality from 1 to 100, BMP or TIFF. The choice is remembered.
+- **Clipboard** — copy the image to the clipboard instead of saving a file.
+- **Image sequence** — save every frame of the chosen duration or time range into a new folder, in the chosen format.
 - **Clean cancellation** — a cancelled sequence removes the images it had already written.
 
 ### Export queue

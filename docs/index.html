@@ -133,7 +133,7 @@ footer p+p{margin-top:8px;max-width:64em}
 </nav>
 <div class="push">
 <a class="btn block" href="https://github.com/MetaGLSL3/VideoConverterForShadertoy-releases/releases">Download</a>
-<div class="ver">Version 2.5.0 · Windows x64</div>
+<div class="ver">Version 2.6.0 · Windows x64</div>
 </div>
 </aside>
 
@@ -180,7 +180,8 @@ footer p+p{margin-top:8px;max-width:64em}
 <figure><div class="well monitor"><img src="assets/screenshots/07-wgsl-shader.png" alt="A WGSL shader loaded and recognized" loading="lazy" width="902" height="752"></div><figcaption><b>WGSL</b>Translated to GLSL and rendered like any other shader, on both renderers.</figcaption></figure>
 <figure><div class="well monitor"><img src="assets/screenshots/08-uniforms-dialog.png" alt="The Uniforms dialog of a native GLSL shader" loading="lazy" width="902" height="752"></div><figcaption><b>Uniforms</b>Set the values that a native GLSL shader declares and the application does not provide.</figcaption></figure>
 <figure><div class="well monitor"><img src="assets/screenshots/09-uniforms-applied.png" alt="A native shader drawn with the values set in the Uniforms dialog" loading="lazy" width="902" height="752"></div><figcaption><b>Applied values</b>The preview and every export use the values you set.</figcaption></figure>
-<figure><div class="well monitor"><img src="assets/screenshots/10-settings-tab.png" alt="The Settings tab of the right panel" loading="lazy" width="902" height="752"></div><figcaption><b>Tabs</b>Export, PNG, Queue, Inputs, Settings and About are tabs of the right panel, inside the window.</figcaption></figure>
+<figure><div class="well monitor"><img src="assets/screenshots/10-settings-tab.png" alt="The Settings tab of the right panel" loading="lazy" width="902" height="752"></div><figcaption><b>Tabs</b>Export, Screenshot, Queue, Inputs, Settings and About are tabs of the right panel, inside the window.</figcaption></figure>
+<figure><div class="well monitor"><img src="assets/screenshots/11-screenshot-tab.png" alt="The Screenshot tab with its formats and destinations" loading="lazy" width="902" height="752"></div><figcaption><b>Screenshot</b>PNG, JPEG, BMP or TIFF, at the moment you choose, saved or copied to the clipboard.</figcaption></figure>
 </div>
 </section>
 
@@ -247,9 +248,11 @@ footer p+p{margin-top:8px;max-width:64em}
 <li><b>Clear diagnostics:</b> if something fails you are told at which frame and why, including when the graphics card runs out of memory.</li>
 </ul></details>
 
-<details><summary><b>F</b><h3>PNG export</h3><em>For stills and frame-by-frame work.</em></summary><ul>
-<li><b>Single image:</b> save the frame shown in the preview.</li>
-<li><b>Image sequence:</b> every frame of the chosen duration or time range, saved in a new folder.</li>
+<details><summary><b>F</b><h3>Screenshot</h3><em>For stills and frame-by-frame work.</em></summary><ul>
+<li><b>Single image:</b> save the frame shown in the preview, or the frame at a time that you choose.</li>
+<li><b>Formats:</b> PNG, JPEG with a quality setting, BMP or TIFF.</li>
+<li><b>Clipboard:</b> copy the image to the clipboard instead of saving a file.</li>
+<li><b>Image sequence:</b> every frame of the chosen duration or time range, saved in a new folder in the chosen format.</li>
 <li><b>Clean cancellation:</b> a cancelled sequence removes the images it had written.</li>
 </ul></details>
 
@@ -318,7 +321,7 @@ footer p+p{margin-top:8px;max-width:64em}
 <dt>Motion blur</dt><dd>4, 8 or 16 blended sub-frames per frame, for cinematic movement.</dd>
 <dt>Video quality</dt><dd>Low, Standard, High, or a custom bit rate in megabits per second.</dd>
 <dt>H.264 profile</dt><dd>Automatic, Baseline, Main or High.</dd>
-<dt>Output</dt><dd>H.264 MP4 with stereo AAC audio, PNG image, PNG sequence, or a queue of several shaders.</dd>
+<dt>Output</dt><dd>H.264 MP4 with stereo AAC audio, an image (PNG, JPEG, BMP or TIFF), an image sequence, or a queue of several shaders.</dd>
 </dl>
 </section>
 
