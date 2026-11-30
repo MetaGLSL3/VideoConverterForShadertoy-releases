@@ -10,7 +10,7 @@ Load a shader. Press play. Export in up to 8K-class dimensions with sound, motio
 
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-1f2937?style=for-the-badge&logo=windows&logoColor=white)
 ![H.264 MP4](https://img.shields.io/badge/Output-H.264%20MP4%20%2B%20AAC-364c85?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-2.6.0-7e8a96?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.17.0-7e8a96?style=for-the-badge)
 
 <br>
 
@@ -100,6 +100,12 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 <sub><b>Screenshot</b> — PNG, JPEG, BMP or TIFF, at the moment you choose, saved or copied to the clipboard.</sub>
 </td>
 </tr>
+<tr>
+<td align="center" colspan="2">
+<img src="assets/screenshots/12-code-editor.png" width="450" alt="The Edit tab with an error listed under the code"><br>
+<sub><b>Code editor</b> — change the shader while you watch it; a wrong code changes nothing and its errors are listed.</sub>
+</td>
+</tr>
 </table>
 
 ---
@@ -113,7 +119,7 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 - **Paste shader code** — paste the code of a shader straight from your clipboard.
 - **Shader files** — open `.glsl` and `.frag` files, and choose local pictures for the image inputs the shader refers to.
 - **Drag and drop** — drop a `.json`, `.glsl` or `.frag` file onto the window.
-- **Tabs** — the right panel has tabs for the export options, a screenshot page, the export queue, the inputs, the settings and the About page, so everything stays in one window.
+- **Tabs** — the right panel has tabs for the export options, a code editor, a screenshot page, the export queue, the inputs, the settings and the About page, so everything stays in one window.
 - **Older exports welcome** — files from earlier Shadertoy versions open without any extra step.
 - **Shader details** — see the shader's title, author and the passes it uses.
 - **Secure key storage** — your Shadertoy key is stored encrypted for your Windows account, never shown again and never included in messages. Direct import requires the shader to be published with the *Public + API* option; file import is always available.
@@ -181,6 +187,61 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 - **Image sequence** — save every frame of the chosen duration or time range into a new folder, in the chosen format.
 - **Clean cancellation** — a cancelled sequence removes the images it had already written.
 
+
+### Animated outputs
+
+- **Format list** — MP4 video, GIF animation or animated PNG, in the Export tab.
+- **GIF** — one palette per image or for the whole file, 256 to 16 colors, optional dithering, up to 50 frames per second, and a warning before a very large file.
+- **Animated PNG** — lossless, in one file.
+- **Loop without a seam** — the end of the clip is blended into its start so that it repeats without a visible jump. Detect finds after how many seconds the shader repeats and uses it as the duration. Check the loop plays the end of the clip followed by its start.
+
+### Timeline, effects, montage and output
+
+- **Timeline** — a ruler under the preview with the playhead, the zone between the start and the end of the export (draggable, linked to the time range), thumbnails of the clip, the waveform of the sound and named markers that become the chapters of the MP4.
+- **View tools** — histogram, luma waveform and vectorscope, safe zones, thirds, color picker, zoom and pan of the preview, and a comparison A and B, including the exported video against the preview.
+- **Result player** — plays the exported file with its sound and a volume, frame by frame, at 0.25x to 2x, and copies a position into the start or the end of the export.
+- **Effects** — color grading, tone curves, 3D LUT (.cube), vignette, film grain, sharpen, blur, chromatic aberration and scan lines, in a list that can be reordered, in the Studio tab.
+- **Overlays** — up to four logos (corner, margin, size, opacity, fades, interval), text, subtitles from an .srt file, a progress bar, a time counter and a title.
+- **Montage** — several shaders one after the other with transitions (cut, cross fade, dips, slide, zoom and the Flow and Liquid morphs), speed, reverse, back and forth, freeze, loop and speed ramps for each clip.
+- **Output** — destination profiles, framing (fill, fit, fit with blur), constant quality or variable bit rate, MP4, MOV or MKV, AAC or FLAC, metadata and a cover picture.
+- **Project** — a `.vcfsproj` file keeps the shader, the audio, the clips, the effects, the overlays, the markers and the settings.
+- **Before and after** — a check lists the risks and fixes them with one tick, Pause and Resume of the export, and a report with the render time.
+
+<p align="center">
+<img src="assets/screenshots/13-timeline-and-view-tools.png" alt="The timeline under the preview and the view tools"><br>
+<em>The timeline under the preview, with the view tools open.</em>
+</p>
+
+<p align="center">
+<img src="assets/screenshots/14-studio-effects.png" alt="The Studio tab with a color grading effect"><br>
+<em>The Studio tab: a color grading effect that turns the preview gray.</em>
+</p>
+
+<p align="center">
+<img src="assets/screenshots/16-presets-and-gif.png" alt="The Export tab with a preset and the GIF animation format"><br>
+<em>The Export tab with the Draft 480p preset and the GIF animation format.</em>
+</p>
+
+<p align="center">
+<img src="assets/screenshots/17-performance.png" alt="The Performance window listing the time of each pass"><br>
+<em>The Performance window: the time of the graphics card for each pass.</em>
+</p>
+
+### Presets
+
+- **Preset list** — at the top of the Export tab: size, aspect ratio, shader resolution, frame rate, duration, quality, H.264 profile, motion blur and screenshot format in one choice.
+- **Six presets included** — Draft 480p, Standard 720p 30 fps, High 1080p 60 fps, 4K, Square social 1080 and Portrait 1080 x 1920.
+- **Your own presets** — Save as..., Rename and Delete. Each preset is a readable text file in the settings folder, and a damaged file is ignored with a warning.
+
+### Code editor
+
+- **Edit tab** — the code of the shader in a monospace editor with line numbers, with one entry per pass when there are several.
+- **Apply** — Apply or `Ctrl+Enter` checks that the code compiles and restarts the preview on the new code at the same time of the shader. The export uses the edited code.
+- **Safe errors** — code that does not compile changes nothing: the preview keeps the previous code, and the errors are listed with their pass and line. Choosing an error puts the cursor on its line.
+- **Apply while I type, Revert, Save as** — automatic apply after a short pause, a way back to the code that runs, and the code saved as a `.glsl`, `.hlsl` or `.wgsl` file.
+- **Language and JSON** — the language is recognized again at each Apply and a change is announced. Save JSON... writes the edited shader to a new Shadertoy JSON file.
+- **No lost work** — a question appears before another shader is loaded or the application is closed while the edited code is not saved.
+
 ### Export queue
 
 - **Many shaders, one click** — export every shader of a file, one after the other, as MP4 videos or PNG sequences.
@@ -220,7 +281,6 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 
 - **One distinctive look** — steel and gunmetal textures, chrome and anodized accents, engraved icons, rivets and soft relief, whatever your Windows theme.
 - **Pointer-following highlight** on the window and the buttons.
-- **Reduce effects** — one checkbox turns off rivets and highlights.
 - **High contrast support** — uses your Windows system colors and hides textures and ornaments.
 - **Respects your animation preference** — hover transitions become instant when Windows animations are off.
 - **Stable layout** — a fixed-size window whose buttons and labels never overflow, even with larger Windows text.
