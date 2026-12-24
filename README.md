@@ -10,7 +10,7 @@ Load a shader. Press play. Export in up to 8K-class dimensions with sound, motio
 
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-1f2937?style=for-the-badge&logo=windows&logoColor=white)
 ![H.264 MP4](https://img.shields.io/badge/Output-H.264%20MP4%20%2B%20AAC-364c85?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-3.0.2-7e8a96?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-3.1.0-7e8a96?style=for-the-badge)
 
 <br>
 
@@ -119,7 +119,7 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 - **Paste shader code** — paste the code of a shader straight from your clipboard.
 - **Shader files** — open `.glsl` and `.frag` files, and choose local pictures for the image inputs the shader refers to.
 - **Drag and drop** — drop a `.json`, `.glsl` or `.frag` file onto the window.
-- **Tabs** — the right panel has tabs for the export options, a code editor, a screenshot page, the export queue, the inputs, the settings and the About page, so everything stays in one window.
+- **Pages** — the navigation bar opens pages for the export options, a code editor, a screenshot page, the export queue, the inputs, the settings and the About page, so everything stays in one window.
 - **Older exports welcome** — files from earlier Shadertoy versions open without any extra step.
 - **Shader details** — see the shader's title, author and the passes it uses.
 - **Secure key storage** — your Shadertoy key is stored encrypted for your Windows account, never shown again and never included in messages. Direct import requires the shader to be published with the *Public + API* option; file import is always available.
@@ -277,13 +277,14 @@ Bring in a shader from Shadertoy or from a file, watch it live, choose your size
 - **Download size limit** — adjustable from 1 to 1024 MB per file.
 - **Input scenario** — choose the recording replayed by exports.
 
-### A brushed-metal interface
+### A pastel glass interface
 
-- **One distinctive look** — steel and gunmetal textures, chrome and anodized accents, engraved icons, rivets and soft relief, whatever your Windows theme.
-- **Pointer-following highlight** on the window and the buttons.
+- **One bright look** — translucent glass panels over a soft pastel background, with colored icons, whatever your Windows theme.
+- **Everything in its place** — a navigation bar on the left, a large preview in the center, the options in cards on the right, and the export progress at the bottom.
+- **A start screen that guides you** — open a file, paste code, search Shadertoy or drop a file straight on the preview.
 - **High contrast support** — uses your Windows system colors and hides textures and ornaments.
 - **Respects your animation preference** — hover transitions become instant when Windows animations are off.
-- **Stable layout** — a fixed-size window whose buttons and labels never overflow, even with larger Windows text.
+- **Resizable window** — enlarge or maximize it for a bigger preview; its size is remembered.
 - **About** — version, copyright and license notices.
 
 ---
